@@ -1,6 +1,6 @@
 # k-doc-bbcode
 
-K0258 · 论坛标记解析 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0258 · 论坛标记解析 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 BBCode 论坛标记解析，支持 [b]/[i]/[u]/[code]/[quote] 嵌套栈校验、白名单标签检查与最大深度控制。
 
@@ -11,7 +11,7 @@ BBCode 论坛标记解析，支持 [b]/[i]/[u]/[code]/[quote] 嵌套栈校验、
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import doc_bbcode;`：
 
 ```sh
-k add kense-labs/k-doc-bbcode --version "^0.1.0"
+k add kense-labs/k-doc-bbcode --version "^0.1.1"
 k lock
 k audit
 ```
