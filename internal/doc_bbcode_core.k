@@ -1,4 +1,4 @@
-namespace core;
+namespace doc_bbcode_core;
 
 import std;
 

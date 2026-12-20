@@ -1,7 +1,7 @@
 namespace doc_bbcode;
 
 import std;
-import .internal.core;
+import .internal.doc_bbcode_core;
 
 struct BbSummary {
     tag_pairs:      i64 = 0,
@@ -31,7 +31,7 @@ fn parse_tags(src: const u8[:], max_depth: i64, out: BbSummary&) -> i64 {
             let raw_tag = src[p + 1..p + 1 + rel];
             p = p + 2 + rel;
             if raw_tag[0] == 47 {
-                let tag_id = core::tag_code(raw_tag[1..]);
+                let tag_id = doc_bbcode_core::tag_code(raw_tag[1..]);
                 if tag_id == 0 {
                     return 2;
                 }
@@ -41,7 +41,7 @@ fn parse_tags(src: const u8[:], max_depth: i64, out: BbSummary&) -> i64 {
                 depth -= 1;
                 next.tag_pairs += 1;
             } else {
-                let tag_id = core::tag_code(raw_tag);
+                let tag_id = doc_bbcode_core::tag_code(raw_tag);
                 if tag_id == 0 {
                     return 2;
                 }
