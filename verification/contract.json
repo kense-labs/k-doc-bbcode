@@ -1,0 +1,8 @@
+{
+  "scope": "BBCode 论坛标记解析，支持 [b]/[i]/[u]/[code]/[quote] 嵌套栈校验、白名单标签检查与最大深度控制。",
+  "domain": "覆盖合法嵌套、标签错配、未知标签与超深度嵌套共 32 组样本。",
+  "mutant": [
+    "if depth == 0 || stack[depth - 1] != tag_id {",
+    "if depth == 0 && stack[0] != tag_id {"
+  ]
+}
