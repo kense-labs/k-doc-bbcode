@@ -12,5 +12,12 @@ fn main() {
 
     var s2 = doc_bbcode::BbSummary { .. };
     assert(doc_bbcode::parse_tags("[script]x[/script]", 4, s2) == 2);
+
+    // Unclosed bracket, unknown close tag, depth limit, unclosed tag & diagnostics
+    assert(doc_bbcode::parse_tags("[unclosed", 4, s2) == 1);
+    assert(doc_bbcode::parse_tags("[b]x[/bad]", 4, s2) == 2);
+    assert(doc_bbcode::parse_tags("[b][i]x[/i][/b]", 1, s2) == 4);
+    assert(doc_bbcode::parse_tags("[b]open", 4, s2) == 3);
+    assert(doc_bbcode::bbcode_diagnostic(4) == "depth_exceeded");
     print("E2E OK");
 }
