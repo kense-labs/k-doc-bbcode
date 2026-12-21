@@ -3,8 +3,12 @@
 建议导入名为 `doc_bbcode`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_tags(input, options) -> Result
-bbcode_diagnostic(error) -> Diagnostic
+parse_tags(src, max_depth, out) -> i64
+is_supported_tag(name) -> bool
+is_valid_bbcode(src, max_depth) -> bool
+strip_tags(src, max_depth, out) -> i64
+render_html(src, max_depth, out) -> i64
+bbcode_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

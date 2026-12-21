@@ -19,5 +19,11 @@ fn main() {
     assert(doc_bbcode::parse_tags("[b][i]x[/i][/b]", 1, s2) == 4);
     assert(doc_bbcode::parse_tags("[b]open", 4, s2) == 3);
     assert(doc_bbcode::bbcode_diagnostic(4) == "depth_exceeded");
+    assert(doc_bbcode::is_supported_tag("b") && doc_bbcode::is_supported_tag("quote") && !doc_bbcode::is_supported_tag("script"));
+    assert(doc_bbcode::is_valid_bbcode("[b]hi[/b]", 4) && !doc_bbcode::is_valid_bbcode("[b]hi", 4));
+    var plain = str("");
+    assert(doc_bbcode::strip_tags("[quote][b]hi[/b][/quote]", 4, plain) == 0 && plain == "hi");
+    var html = str("");
+    assert(doc_bbcode::render_html("[b]a & b[/b]", 4, html) == 0 && html == "<b>a &amp; b</b>");
     print("E2E OK");
 }

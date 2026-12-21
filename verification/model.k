@@ -36,4 +36,11 @@ fn main() {
             }
         }
     }
+    var plain = str(""); var html = str("");
+    let ok_api = doc_bbcode::is_supported_tag("code")
+        && !doc_bbcode::is_supported_tag("img")
+        && doc_bbcode::is_valid_bbcode("[b]x[/b]", 4)
+        && doc_bbcode::strip_tags("[b]ok[/b]", 4, plain) == 0 && plain == "ok"
+        && doc_bbcode::render_html("[b]a<b[/b]", 4, html) == 0 && html == "<b>a&lt;b</b>";
+    law(idx, true, ok_api, ok_api);
 }
