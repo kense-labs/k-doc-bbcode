@@ -9,7 +9,7 @@ struct BbSummary {
     max_depth_seen: i64 = 0,
 }
 
-fn bbcode_diagnostic(rc: i64) -> const u8[:] {
+inline fn bbcode_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unclosed_bracket"; }
     if rc == 2 { return "unknown_tag"; }
@@ -23,12 +23,12 @@ fn parse_tags(src: const u8[:], max_depth: i64, out: BbSummary&) -> i64 {
     var depth: i64     = 0;
     var p:     i64     = 0;
     while p < src.len {
-        if src[p] == 91 {
-            let rel = find(src[p + 1..], "]");
+        if doc_bbcode_core::_k_at(src[..], p) == 91 {
+            let rel = doc_bbcode_core::_k_find1(doc_bbcode_core::_k_sub(src[..], p + 1, src.len), 93);
             if rel <= 0 {
                 return 1;
             }
-            let raw_tag = src[p + 1..p + 1 + rel];
+            let raw_tag = doc_bbcode_core::_k_sub(src[..], p + 1, p + 1 + rel);
             p = p + 2 + rel;
             if raw_tag[0] == 47 {
                 let tag_id = doc_bbcode_core::tag_code(raw_tag[1..]);
@@ -48,7 +48,7 @@ fn parse_tags(src: const u8[:], max_depth: i64, out: BbSummary&) -> i64 {
                 if depth >= 16 || depth + 1 > max_depth {
                     return 4;
                 }
-                stack[depth] = tag_id;
+                stack[(depth) & 15] = tag_id;
                 depth += 1;
                 if depth > next.max_depth_seen {
                     next.max_depth_seen = depth;
